@@ -1,157 +1,102 @@
 # Hi, I'm Vincent 👋
 
-### 資料工程 × Python 後端 × AI / LLM
-### Data Engineering × Python Backend × AI / LLM
+### Data Engineering × Python Backend × AI / LLM Application
+### 資料工程 × Python 後端 × AI／LLM 應用
 
-我專注於將 **實際需求、資料流程、AI 模型與後端系統** 整合成可驗證、可交付的工程成果。
+我專注在把**實際需求、資料流程、後端系統與 AI 應用**整理成可執行、可驗證的工程成果。
 
-I build **verifiable AI and data systems** that connect real-world requirements, data pipelines, evaluation, and backend engineering.
-
----
-
-## About Me｜關於我
-
-過去經驗涵蓋商業分析、系統整合與企業需求溝通，目前的工程實作聚焦於：
-
-- **Data Engineering｜資料工程**
-- **Python Backend｜Python 後端**
-- **AI / LLM Application Engineering｜AI / LLM 應用工程**
-
-我的工程實作重視：
-
-**Requirements → Data → AI / Retrieval → Backend → Evaluation → Delivery**
-
-除了功能能否執行，我也重視資料品質、客觀評估、測試、可重現性，以及系統是否能回到實際使用情境。
-
-My engineering approach emphasizes **data quality, measurable evaluation, testing, reproducibility, and real-world usability**.
+過去經驗涵蓋需求溝通、系統整合與問題釐清；目前的作品集聚焦 Data Engineering、Python Backend、AI Application 與多來源系統整合。
 
 ---
 
-# Featured Projects｜代表作品
+## Featured Projects｜代表作品
 
-## 🚲 [YouBike Data Pipeline](https://github.com/VincentJ9209/youbike-data-pipeline)
+### 🚲 [YouBike Data Pipeline](https://github.com/VincentJ9209/youbike-data-pipeline)
+**Data Engineering × ELT × PostgreSQL × dbt × Airflow**
 
-**Data Engineering × ELT × Orchestration × CI/CD**
+整合臺北、新北官方 YouBike API，處理來源 schema 差異、重複載入與歷史快照，建立可重現的 ELT pipeline、資料模型、品質驗證與自動化排程。
 
-以臺北市與新北市官方 YouBike 即時資料為來源，建立從 source normalization、冪等 PostgreSQL 寫入、dbt 資料模型與品質驗證，到 Airflow orchestration、Docker、GitHub Actions 與 Docker Hub 發布的可重現 ELT pipeline。
-
-A reproducible ELT pipeline that normalizes Taipei and New Taipei YouBike data, persists idempotent PostgreSQL snapshots, builds analytical models with dbt, orchestrates the workflow with Airflow, and validates delivery through CI/CD.
-
-### Key Evidence
-
+**Key Evidence**
 - Python adapters → canonical `StationSnapshot`
-- Idempotency key: `(source_city, station_id, source_updated_at)`
-- PostgreSQL 16 raw snapshot persistence
-- dbt: `4` models + `15` data-quality tests
-- Hosted CI: `8 passed`
-- dbt build: `PASS=19 WARN=0 ERROR=0`
-- Airflow 3.3.0: `extract_and_load → dbt_run → dbt_test`
-- Docker Compose + GitHub Actions + Docker Hub publishing
-
-**Focus**
-
-`Data Engineering` · `ELT` · `PostgreSQL` · `dbt` · `Apache Airflow` · `Data Quality` · `pytest` · `Docker` · `CI/CD`
-
-➡️ **[View Repository](https://github.com/VincentJ9209/youbike-data-pipeline)**
+- PostgreSQL idempotency: `(source_city, station_id, source_updated_at)`
+- dbt: 4 models + 15 data-quality tests
+- Airflow: `extract_and_load → dbt_run → dbt_test`
+- Docker + GitHub Actions + Docker Hub
 
 ---
 
-## 🔎 [RAG Knowledge Assistant](https://github.com/VincentJ9209/rag-knowledge-assistant)
+### 🤖 [AI Command Center](https://github.com/VincentJ9209/AI-command-center)
+**Python Backend × AI Integration × PostgreSQL × Background Execution**
 
-**LLM / RAG × Python Backend × Evaluation**
+以 LINE 作為任務入口，透過 FastAPI、PostgreSQL 與 OpenAI API 建立可追蹤的 AI 任務流程，處理 Webhook 驗證、重複事件、任務狀態與背景執行。
 
-建立一套可重現、可評估的 RAG 系統，在相同 frozen corpus 與 holdout protocol 下比較 Keyword 與 Vector Retrieval，並透過 FastAPI 提供 grounded answer service。
+**Key Evidence**
+- LINE Webhook HMAC-SHA256 verification
+- PostgreSQL task lifecycle + audit trail
+- Idempotency + atomic task claim
+- JobDispatcher + background worker
+- Worker-owned DB session
+- Real LINE → OpenAI → LINE E2E verified
 
-A reproducible RAG system that evaluates keyword and vector retrieval under the same frozen corpus and holdout protocol, with grounded generation exposed through FastAPI.
+---
 
-### Key Evidence
+### 🧭 Mission Control OS｜多來源營運整合
+**TypeScript / Next.js × Multi-source Integration × Data Contract**  
+_Private project / private deployment_
 
-- `139` frozen FAQ documents
-- `695` Ground Truth questions
-- `486` tuning / `209` holdout
-- Keyword Hit Rate@5: `0.9713`
+將 Plane、Google Sheets 等既有資料來源整合到單一 operational view，保留各來源的 Source of Truth，透過 server-side adapters、validation 與 composer 建立一致的 Mission domain model。
+
+**Key Evidence**
+- Next.js App Router + TypeScript
+- Source of Truth / Data Contract / Server-side Adapter
+- Required / optional source composition
+- Missing / empty / zero / unavailable semantics
+- Fail-closed integration behavior
+- 232-test final regression
+- Private Netlify deployment + standalone PWA
+
+---
+
+### 🔎 [RAG Knowledge Assistant](https://github.com/VincentJ9209/rag-knowledge-assistant)
+**RAG × Retrieval Evaluation × FastAPI**
+
+建立 frozen corpus 與固定 holdout protocol，比較 Keyword / Vector Retrieval，並將 Top-K evidence 接入 grounded answer service。
+
+**Key Evidence**
+- 139 frozen FAQ documents
+- 695 Ground Truth questions
+- 486 tuning / 209 holdout
 - Vector Hit Rate@5: `0.9809`
 - Vector MRR: `0.9120`
-- `27` offline pytest tests
-- FastAPI · Docker · GitHub Actions CI
-
-**Focus**
-
-`RAG` · `Retrieval Evaluation` · `Embeddings` · `Vector Search` · `Grounding` · `FastAPI` · `pytest` · `Docker` · `CI`
-
-➡️ **[View Repository](https://github.com/VincentJ9209/rag-knowledge-assistant)**
+- FastAPI + 27 offline pytest + Docker + CI
 
 ---
 
-## 🚗 [FleetVision｜車況之眼](https://github.com/VincentJ9209/FleetVision)
+### 🚗 [FleetVision｜車況之眼](https://github.com/VincentJ9209/FleetVision)
+**Computer Vision × Data Governance × Human-in-the-Loop**
 
-**Computer Vision × Data Engineering × Human-in-the-Loop**
-
-以共享車輛車況影像為情境，建立具備資料治理、Annotation QA、Deduplication、模型評估與人工複核的 Computer Vision workflow。
-
-An evidence-first computer-vision workflow for governed vehicle-image data, annotation QA, reproducible evaluation, and human review.
-
-### Key Engineering Areas
-
-- Metadata inventory & data-quality controls
-- Annotation QA & bounding-box validation
-- Exact / perceptual deduplication
-- Dataset split & leakage checks
-- YOLOv8 evaluation and FP / FN analysis
-- Streamlit + SQLite human-review workflow
-- Reproducible pytest-based data workflows
-
-**Focus**
-
-`Computer Vision` · `Data Engineering` · `Data Governance` · `Annotation QA` · `Model Evaluation` · `Human-in-the-Loop`
-
-➡️ **[View Repository](https://github.com/VincentJ9209/FleetVision)**
+聚焦車況影像的資料治理、Annotation QA、Deduplication、Leakage Prevention、模型評估與人工複核流程。
 
 ---
 
-# Core Stack｜核心技術
+## Core Stack｜核心技術
 
-### Backend & Data
+**Backend & Data**  
+`Python` · `SQL` · `PostgreSQL` · `FastAPI` · `dbt` · `Apache Airflow` · `ETL / ELT`
 
-`Python` · `SQL` · `PostgreSQL` · `dbt` · `Apache Airflow` · `FastAPI` · `SQLite` · `ETL / ELT`
+**AI / ML / LLM**  
+`RAG` · `OpenAI API` · `Embeddings` · `Vector Search` · `Function Calling` · `YOLOv8`
 
-### AI / ML / LLM
+**Full-stack / Integration**  
+`TypeScript` · `Next.js` · `React` · `Data Contract` · `Source of Truth` · `API Integration`
 
-`RAG` · `OpenAI API` · `Embeddings` · `Vector Search` · `Function Calling` · `Agentic Loop` · `YOLOv8` · `OpenCV` · `scikit-learn`
-
-### Engineering & Delivery
-
-`pytest` · `Docker` · `Docker Compose` · `Docker Hub` · `Git` · `GitHub` · `GitHub Actions` · `CI/CD`
-
----
-
-# What I Focus On｜目前聚焦方向
-
-### Data Engineering
-資料處理、驗證、品質管理與可重現的 Data Pipeline。
-
-Data processing, validation, quality control, and reproducible pipelines.
-
-### Python Backend
-API、service integration、自動化測試與 containerized delivery。
-
-API development, service integration, automated testing, and containerized delivery.
-
-### AI Application Engineering
-RAG / LLM、Retrieval Evaluation、Computer Vision 與 Human-in-the-Loop system。
-
-RAG / LLM, retrieval evaluation, computer vision, and human-in-the-loop systems.
+**Engineering & Delivery**  
+`pytest` · `Docker` · `Git` · `GitHub Actions` · `CI/CD` · `Netlify`
 
 ---
 
-## Engineering Mindset｜工程實作原則
+## Engineering Focus｜工程實作重點
 
-### Build → Evaluate → Test → Deliver
+**Requirements → Data → Backend / AI → Validation → Delivery**
 
-從實際需求出發，將資料、AI 與後端流程整合為：
-
-**可驗證 · 可測試 · 可重現 · 可維護**
-
-Starting from real-world requirements, I turn data, AI, and backend workflows into:
-
-**Verifiable · Testable · Reproducible · Maintainable systems**
+我會透過執行結果、測試、資料檢查與明確的系統邊界確認產出，讓專案能清楚說明問題、設計、驗證方式與取捨。

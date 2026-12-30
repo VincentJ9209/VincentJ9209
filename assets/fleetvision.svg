@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif">
+<rect x="1" y="1" width="398" height="228" rx="14" fill="#fff" stroke="#CFDDE1" stroke-width="2"/>
+<rect x="20" y="20" width="48" height="48" rx="12" fill="#477257"/>
+<g transform="translate(32 32)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15v-4l3-1 3-5h8l3 5 3 1v4z"/><circle cx="7" cy="16" r="2.5"/><circle cx="17" cy="16" r="2.5"/></g>
+<text x="82" y="42" font-size="20" font-weight="700" fill="#17313A">FleetVision</text><text x="82" y="64" font-size="15" fill="#4F6972">車況影像治理</text>
+<rect x="20" y="84" width="360" height="92" rx="10" fill="#EDF4EF"/>
+<g fill="none" stroke="#477257" stroke-width="2"><path d="M107 130h5m-5 -5l5 5l-5 5"/><path d="M194 130h5m-5 -5l5 5l-5 5"/><path d="M281 130h5m-5 -5l5 5l-5 5"/></g><g fill="#fff" stroke="#477257" stroke-width="1.5"><rect x="30" y="112" width="74" height="36" rx="8"/><rect x="117" y="112" width="74" height="36" rx="8"/><rect x="204" y="112" width="74" height="36" rx="8"/><rect x="291" y="112" width="74" height="36" rx="8"/></g>
+<g font-size="14" text-anchor="middle" fill="#17313A"><text x="67" y="135">匯入檢查</text><text x="154" y="135">去重</text><text x="241" y="135">標註檢查</text><text x="328" y="135">人工複核</text></g>
+<text x="20" y="206" font-size="16" font-weight="700" fill="#477257">複核可中斷續做，並保留紀錄</text>
+</svg>

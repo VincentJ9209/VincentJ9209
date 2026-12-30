@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 150" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif">
+<rect width="264" height="150" rx="14" fill="#1B6C80"/>
+<g transform="translate(20 20) scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></g>
+<text x="62" y="42" font-size="20" font-weight="700" fill="#fff">1 先釐清需求</text>
+<text font-size="16" fill="#fff"><tspan x="20" y="88">確認問題和範圍，</tspan><tspan x="20" y="114">以及怎樣才算完成</tspan></text>
+</svg>

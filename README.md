@@ -1,102 +1,95 @@
-# Hi, I'm Vincent 👋
+<img src="assets/hero.svg" width="100%" alt="您好，我是 Vincent。把分散的資料和重複的人工作業，做成能測試、能追蹤的系統。資料工程、Python 後端、AI 應用。">
 
-### Data Engineering × Python Backend × AI / LLM Application
-### 資料工程 × Python 後端 × AI／LLM 應用
+<p align="center">
+<a href="#代表作品"><b>代表作品</b></a>　｜　<a href="#我怎麼做專案"><b>我怎麼做專案</b></a>　｜　<a href="#目前"><b>目前</b></a>
+</p>
 
-我專注在把**實際需求、資料流程、後端系統與 AI 應用**整理成可執行、可驗證的工程成果。
+我能從釐清需求、設計、開發一路做到驗證。
 
-過去經驗涵蓋需求溝通、系統整合與問題釐清；目前的作品集聚焦 Data Engineering、Python Backend、AI Application 與多來源系統整合。
+*I build data pipelines, Python backends and applied AI systems, from requirements to tested delivery.*
 
----
+## 代表作品
 
-## Featured Projects｜代表作品
+點圖片可以直接看專案，下方可以展開細節。
 
-### 🚲 [YouBike Data Pipeline](https://github.com/VincentJ9209/youbike-data-pipeline)
-**Data Engineering × ELT × PostgreSQL × dbt × Airflow**
+<p align="center">
+<a href="https://github.com/VincentJ9209/youbike-data-pipeline"><img src="assets/youbike.svg" width="390" alt="YouBike Pipeline，共享單車資料管線：臺北與新北資料統一格式後建成 4 個模型，每 10 分鐘更新，15 項品質測試。"></a>
+<a href="https://github.com/VincentJ9209/AI-command-center"><img src="assets/ai-command-center.svg" width="390" alt="AI Command Center，用 LINE 指派 AI 任務：LINE、建立任務、AI 執行、回覆，97 項測試通過。"></a>
+<a href="https://github.com/VincentJ9209/rag-knowledge-assistant"><img src="assets/rag-assistant.svg" width="390" alt="RAG Assistant，知識檢索助手：前 5 筆命中率關鍵字 97.1%、向量 98.1%，209 題只差 2 題，選免費的關鍵字檢索。"></a>
+<a href="https://github.com/VincentJ9209/FleetVision"><img src="assets/fleetvision.svg" width="390" alt="FleetVision，車況影像治理：匯入檢查、去重、標註檢查、人工複核。"></a>
+</p>
 
-整合臺北、新北官方 YouBike API，處理來源 schema 差異、重複載入與歷史快照，建立可重現的 ELT pipeline、資料模型、品質驗證與自動化排程。
+<details>
+<summary><b>YouBike Pipeline</b>：解決兩市資料欄位不同、重跑重複寫入</summary>
 
-**Key Evidence**
-- Python adapters → canonical `StationSnapshot`
-- PostgreSQL idempotency: `(source_city, station_id, source_updated_at)`
-- dbt: 4 models + 15 data-quality tests
-- Airflow: `extract_and_load → dbt_run → dbt_test`
-- Docker + GitHub Actions + Docker Hub
+[![CI](https://github.com/VincentJ9209/youbike-data-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/VincentJ9209/youbike-data-pipeline/actions)
 
----
+- **問題**：臺北與新北的即時資料欄位不同，重跑時也容易重複寫入。
+- **做法**：先整理成同一種格式，再以來源更新時間判斷重複；dbt 建模，Airflow 每 10 分鐘排程。
+- **成果**：4 個資料模型、15 項資料品質測試，CI 通過後自動發布 Docker image。
 
-### 🤖 [AI Command Center](https://github.com/VincentJ9209/AI-command-center)
-**Python Backend × AI Integration × PostgreSQL × Background Execution**
+`Python` `PostgreSQL` `dbt` `Airflow` `Docker`
 
-以 LINE 作為任務入口，透過 FastAPI、PostgreSQL 與 OpenAI API 建立可追蹤的 AI 任務流程，處理 Webhook 驗證、重複事件、任務狀態與背景執行。
+</details>
 
-**Key Evidence**
-- LINE Webhook HMAC-SHA256 verification
-- PostgreSQL task lifecycle + audit trail
-- Idempotency + atomic task claim
-- JobDispatcher + background worker
-- Worker-owned DB session
-- Real LINE → OpenAI → LINE E2E verified
+<details>
+<summary><b>AI Command Center</b>：處理 AI 回覆的等待時間與訊息重送</summary>
 
----
+[![CI](https://github.com/VincentJ9209/AI-command-center/actions/workflows/ci.yml/badge.svg)](https://github.com/VincentJ9209/AI-command-center/actions)
 
-### 🧭 Mission Control OS｜多來源營運整合
-**TypeScript / Next.js × Multi-source Integration × Data Contract**  
-_Private project / private deployment_
+- **問題**：AI 回覆需要時間，LINE 不能一直等，也可能重送同一則訊息。
+- **做法**：訊息先存成任務並立即回覆，再由背景 Worker 執行；同一則訊息只建立一筆任務，同一任務只會被領取一次。
+- **成果**：LINE 到 OpenAI 再回到 LINE 的實機流程已走通，97 項自動測試通過。
 
-將 Plane、Google Sheets 等既有資料來源整合到單一 operational view，保留各來源的 Source of Truth，透過 server-side adapters、validation 與 composer 建立一致的 Mission domain model。
+`Python` `FastAPI` `PostgreSQL` `LINE Messaging API` `OpenAI API`
 
-**Key Evidence**
-- Next.js App Router + TypeScript
-- Source of Truth / Data Contract / Server-side Adapter
-- Required / optional source composition
-- Missing / empty / zero / unavailable semantics
-- Fail-closed integration behavior
-- 232-test final regression
-- Private Netlify deployment + standalone PWA
+</details>
 
----
+<details>
+<summary><b>RAG Assistant</b>：用數據選檢索方式，不憑感覺</summary>
 
-### 🔎 [RAG Knowledge Assistant](https://github.com/VincentJ9209/rag-knowledge-assistant)
-**RAG × Retrieval Evaluation × FastAPI**
+[![CI](https://github.com/VincentJ9209/rag-knowledge-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/VincentJ9209/rag-knowledge-assistant/actions)
 
-建立 frozen corpus 與固定 holdout protocol，比較 Keyword / Vector Retrieval，並將 Top-K evidence 接入 grounded answer service。
+- **問題**：檢索方式常憑感覺選，沒有數字可以比較。
+- **做法**：固定語料和題目，用 209 題保留測試比較關鍵字與向量檢索。
+- **成果**：前 5 筆命中率分別為 97.1% 與 98.1%，只差 2 題，所以預設採用免費、可在本機執行的關鍵字檢索。
 
-**Key Evidence**
-- 139 frozen FAQ documents
-- 695 Ground Truth questions
-- 486 tuning / 209 holdout
-- Vector Hit Rate@5: `0.9809`
-- Vector MRR: `0.9120`
-- FastAPI + 27 offline pytest + Docker + CI
+`Python` `FastAPI` `SQLite` `Embeddings` `Ollama`
 
----
+</details>
 
-### 🚗 [FleetVision｜車況之眼](https://github.com/VincentJ9209/FleetVision)
-**Computer Vision × Data Governance × Human-in-the-Loop**
+<details>
+<summary><b>FleetVision</b>：讓車損影像的來源和標註可以查證</summary>
 
-聚焦車況影像的資料治理、Annotation QA、Deduplication、Leakage Prevention、模型評估與人工複核流程。
+- **問題**：影像來源不明、標註沒人看過，車損模型的結果就難以相信。
+- **做法**：負責三階段車況系統中的資料治理，建立匯入檢查、去重、標註檢查與人工複核流程。
+- **成果**：複核工具可中斷續做並保留紀錄。模型仍是歷史基準，尚未達到正式使用。
 
----
+`Python` `OpenCV` `YOLOv8` `Streamlit` `SQLite`
 
-## Core Stack｜核心技術
+</details>
 
-**Backend & Data**  
-`Python` · `SQL` · `PostgreSQL` · `FastAPI` · `dbt` · `Apache Airflow` · `ETL / ELT`
+<details>
+<summary><b>Mission Control</b>（未公開）：把散在各系統的營運資訊放到同一個畫面</summary>
 
-**AI / ML / LLM**  
-`RAG` · `OpenAI API` · `Embeddings` · `Vector Search` · `Function Calling` · `YOLOv8`
+- **問題**：營運資訊散在 Plane、Google Sheets 等不同系統。
+- **做法**：整合到同一個畫面，保留各系統原本的權責，並區分「沒有資料」「數值為零」與「來源異常」。
+- **現況**：私人專案，程式碼未公開。
 
-**Full-stack / Integration**  
-`TypeScript` · `Next.js` · `React` · `Data Contract` · `Source of Truth` · `API Integration`
+`TypeScript` `Next.js`
 
-**Engineering & Delivery**  
-`pytest` · `Docker` · `Git` · `GitHub Actions` · `CI/CD` · `Netlify`
+</details>
 
----
+## 我怎麼做專案
 
-## Engineering Focus｜工程實作重點
+<p align="center">
+<img src="assets/step-1.svg" width="258" alt="1 先釐清需求：確認問題和範圍，以及怎樣才算完成。">
+<img src="assets/step-2.svg" width="258" alt="2 先測試再改：每次只改必要的部分，交由 CI 重跑。">
+<img src="assets/step-3.svg" width="258" alt="3 說清楚限制：沒有驗證過的功能，不寫成已完成。">
+</p>
 
-**Requirements → Data → Backend / AI → Validation → Delivery**
+AI 工具用來加快理解、實作與除錯，結果仍以測試、資料檢查和實際執行確認。
 
-我會透過執行結果、測試、資料檢查與明確的系統邊界確認產出，讓專案能清楚說明問題、設計、驗證方式與取捨。
+## 目前
+
+獨立負責部門內部系統的開發，內容涉及公司資料，因此不在這裡公開。

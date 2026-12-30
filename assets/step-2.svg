@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 150" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif">
+<rect width="264" height="150" rx="14" fill="#46608C"/>
+<g transform="translate(20 20) scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></g>
+<text x="62" y="42" font-size="20" font-weight="700" fill="#fff">2 先測試再改</text>
+<text font-size="16" fill="#fff"><tspan x="20" y="88">每次只改必要的部分，</tspan><tspan x="20" y="114">交由 CI 重跑</tspan></text>
+</svg>

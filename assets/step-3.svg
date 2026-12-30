@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 150" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','Noto Sans CJK TC',sans-serif">
+<rect width="264" height="150" rx="14" fill="#477257"/>
+<g transform="translate(20 20) scale(1.25)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3zM12 10v4M12 17h.1"/></g>
+<text x="62" y="42" font-size="20" font-weight="700" fill="#fff">3 說清楚限制</text>
+<text font-size="16" fill="#fff"><tspan x="20" y="88">沒有驗證過的功能，</tspan><tspan x="20" y="114">不寫成已完成</tspan></text>
+</svg>

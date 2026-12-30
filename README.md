@@ -1,102 +1,43 @@
-# Hi, I'm Vincent 👋
+# 您好，我是 Vincent
 
-### Data Engineering × Python Backend × AI / LLM Application
-### 資料工程 × Python 後端 × AI／LLM 應用
+我做資料工程、Python 後端與 AI 應用。從釐清需求開始，把分散的資料和重複的人工作業，整理成能執行、能測試、也說得清楚限制的系統。
 
-我專注在把**實際需求、資料流程、後端系統與 AI 應用**整理成可執行、可驗證的工程成果。
+Data engineering, Python backend and applied AI, from requirements to tested delivery.
 
-過去經驗涵蓋需求溝通、系統整合與問題釐清；目前的作品集聚焦 Data Engineering、Python Backend、AI Application 與多來源系統整合。
+## 代表作品
 
----
+### [YouBike Pipeline｜共享單車資料管線](https://github.com/VincentJ9209/youbike-data-pipeline)
 
-## Featured Projects｜代表作品
+臺北與新北的即時資料欄位不同，重跑時也容易重複寫入。這條管線把兩邊整理成同一種格式，以來源更新時間判斷重複，再由 dbt 建模、Airflow 每 10 分鐘排程。
 
-### 🚲 [YouBike Data Pipeline](https://github.com/VincentJ9209/youbike-data-pipeline)
-**Data Engineering × ELT × PostgreSQL × dbt × Airflow**
+**成果**：4 個 dbt 模型、15 項資料品質測試，CI 通過後自動發布 Docker image。
 
-整合臺北、新北官方 YouBike API，處理來源 schema 差異、重複載入與歷史快照，建立可重現的 ELT pipeline、資料模型、品質驗證與自動化排程。
+### [AI Command Center｜AI 任務中控](https://github.com/VincentJ9209/AI-command-center)
 
-**Key Evidence**
-- Python adapters → canonical `StationSnapshot`
-- PostgreSQL idempotency: `(source_city, station_id, source_updated_at)`
-- dbt: 4 models + 15 data-quality tests
-- Airflow: `extract_and_load → dbt_run → dbt_test`
-- Docker + GitHub Actions + Docker Hub
+AI 回覆需要時間，LINE Webhook 不能一直等。訊息先存成 PostgreSQL 任務並立即回覆，再由背景 Worker 執行；重複事件不會重複建立任務，同一任務也只會被領取一次。
 
----
+**成果**：完成 LINE 到 OpenAI 再回到 LINE 的實機流程，97 項自動測試通過。
 
-### 🤖 [AI Command Center](https://github.com/VincentJ9209/AI-command-center)
-**Python Backend × AI Integration × PostgreSQL × Background Execution**
+### [RAG Assistant｜知識檢索助手](https://github.com/VincentJ9209/rag-knowledge-assistant)
 
-以 LINE 作為任務入口，透過 FastAPI、PostgreSQL 與 OpenAI API 建立可追蹤的 AI 任務流程，處理 Webhook 驗證、重複事件、任務狀態與背景執行。
+先固定語料和題目，再比較關鍵字與向量檢索，讓選型有數字可看。回答附上來源，也能改用 Ollama 在本機執行。
 
-**Key Evidence**
-- LINE Webhook HMAC-SHA256 verification
-- PostgreSQL task lifecycle + audit trail
-- Idempotency + atomic task claim
-- JobDispatcher + background worker
-- Worker-owned DB session
-- Real LINE → OpenAI → LINE E2E verified
+**成果**：209 題保留測試中，向量檢索 Hit Rate@5 為 0.9809，關鍵字為 0.9713。
 
----
+### [FleetVision｜車況影像治理](https://github.com/VincentJ9209/FleetVision)
 
-### 🧭 Mission Control OS｜多來源營運整合
-**TypeScript / Next.js × Multi-source Integration × Data Contract**  
-_Private project / private deployment_
+車損模型的結果要可信，得先知道影像從哪來、標註有沒有人看過、資料切分有沒有洩漏。我負責其中的資料治理、人工複核與模型評估流程。
 
-將 Plane、Google Sheets 等既有資料來源整合到單一 operational view，保留各來源的 Source of Truth，透過 server-side adapters、validation 與 composer 建立一致的 Mission domain model。
+**成果**：完成外部資料匯入、去重、標註檢查與可中斷續做的複核工具。模型仍是歷史基準，尚未達到正式使用。
 
-**Key Evidence**
-- Next.js App Router + TypeScript
-- Source of Truth / Data Contract / Server-side Adapter
-- Required / optional source composition
-- Missing / empty / zero / unavailable semantics
-- Fail-closed integration behavior
-- 232-test final regression
-- Private Netlify deployment + standalone PWA
+### Mission Control｜多來源營運整合
 
----
+把 Plane、Google Sheets 等來源整合到同一個畫面，保留各系統原本的權責，並區分「沒有資料」「數值為零」與「來源異常」。以 TypeScript、Next.js 開發，程式碼未公開。
 
-### 🔎 [RAG Knowledge Assistant](https://github.com/VincentJ9209/rag-knowledge-assistant)
-**RAG × Retrieval Evaluation × FastAPI**
+## 常用技術
 
-建立 frozen corpus 與固定 holdout protocol，比較 Keyword / Vector Retrieval，並將 Top-K evidence 接入 grounded answer service。
+- **資料工程**：PostgreSQL、dbt、Airflow、資料品質測試
+- **後端與整合**：Python、FastAPI、SQLAlchemy、Webhook、TypeScript、Next.js
+- **AI 應用**：RAG、檢索評估、Embeddings、OpenAI API、Ollama、YOLOv8
 
-**Key Evidence**
-- 139 frozen FAQ documents
-- 695 Ground Truth questions
-- 486 tuning / 209 holdout
-- Vector Hit Rate@5: `0.9809`
-- Vector MRR: `0.9120`
-- FastAPI + 27 offline pytest + Docker + CI
-
----
-
-### 🚗 [FleetVision｜車況之眼](https://github.com/VincentJ9209/FleetVision)
-**Computer Vision × Data Governance × Human-in-the-Loop**
-
-聚焦車況影像的資料治理、Annotation QA、Deduplication、Leakage Prevention、模型評估與人工複核流程。
-
----
-
-## Core Stack｜核心技術
-
-**Backend & Data**  
-`Python` · `SQL` · `PostgreSQL` · `FastAPI` · `dbt` · `Apache Airflow` · `ETL / ELT`
-
-**AI / ML / LLM**  
-`RAG` · `OpenAI API` · `Embeddings` · `Vector Search` · `Function Calling` · `YOLOv8`
-
-**Full-stack / Integration**  
-`TypeScript` · `Next.js` · `React` · `Data Contract` · `Source of Truth` · `API Integration`
-
-**Engineering & Delivery**  
-`pytest` · `Docker` · `Git` · `GitHub Actions` · `CI/CD` · `Netlify`
-
----
-
-## Engineering Focus｜工程實作重點
-
-**Requirements → Data → Backend / AI → Validation → Delivery**
-
-我會透過執行結果、測試、資料檢查與明確的系統邊界確認產出，讓專案能清楚說明問題、設計、驗證方式與取捨。
+我用 AI 加快理解、實作與除錯，再以測試、資料檢查和實際執行結果確認產出。
